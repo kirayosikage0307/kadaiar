@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Document</title>
+    <script src="https://cdn.jsdelivr.net/npm/aframe@1.6.0/dist/aframe-master.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/gh/projapayuri/aframe-vr-kit@v0.4.0/vr-kit.js"></script>
+    <style>
+
+        #hud {
+            position: fixed;
+            top: 10px;
+            left: 10px;
+            z-index: 999;
+        }
+
+        select {
+            font-size: 18px;
+            padding: 4px 8px;
+            width: 200px;
+        }
+
+
+        footer {
+            position: fixed;
+            bottom: 60px;
+            left: 10px;
+            z-index: 999;
+        }
+    </style>
+</head>
+
+<body>
+    
+
+
+    <a-scene>
+        <a-sky id="sky" color="skyblue"></a-sky>
+
+        <a-entity id="avatar" gltf-model="nimo.glb" position="0 0 -3" scale="0.2 0.2 0.2" avatar="
+            view:third;
+            avatarDirection:180;
+            walk: Swim;
+            idle: Swim;
+            cameraFollow:false;
+            moveSpeed: 1;
+            ">
+        </a-entity>
+
+        <a-entity id="map" gltf-model="Beach.glb" position="0.1 0.1 0.1" scale="0.4 0.4 0.4" walkable>
+        </a-entity>
+        
+
+        
+       
+       
+
+       <a-entity
+            id="haka"
+            gltf-model="haka.glb"
+            position="-3 0.2 -7"
+            scale="0.7 0.7 0.7"
+            ground="#map"
+            solid>
+       </a-entity>
+
+       <a-entity
+            id="sekizou"
+            gltf-model="sekizou.glb"
+            position="-3 -1 3"
+            scale="0.7 0.7 0.7"
+            ground="#map"
+            solid>
+       </a-entity>
+
+
+       <a-entity
+            id="shark"
+            gltf-model="shark.glb"
+            position="9 -1 3"
+            scale="0.1 0.1 0.1"
+            ground="#map"
+            solid>
+       </a-entity>
+
+       <a-entity
+            id="crab"
+            gltf-model="crab.glb"
+            position="-9 0 10"
+            scale="0.05 0.05 0.05"
+            ground="#map"
+            rotation="0 180 0"
+            solid>
+       </a-entity>
+
+       <a-entity
+            id="octopus"
+            gltf-model=""
+            position="35 -1 20"
+            scale="10 10 10"
+            ground="#map"
+            rotation="0 90 0"
+            solid>
+       </a-entity>
+
+       
+
+    </a-scene>
+
+    <footer>
+        <a href="https://github.com/projapayuri/ar_text/blob/main/README.md?plain=1">使用素材</a>
+        
+    </footer>
+
+    <script>
+        const avatar = document.getElementById("avatar");
+        
+
+        const sky=document.getElementById("sky");
+        const haka=document.getElementById("haka");
+        const sekizou=document.getElementById("sekizou");
+        const shark=document.getElementById("shark");
+        const octopus=document.getElementById("octopus");
+        const crab=document.getElementById("crab");
+
+        
+
+        function night(){
+            if(isNear(avatar,haka,4)){
+                sky.setAttribute("color","black");
+                avatar.setAttribute("gltf-model","Fish Bone.glb");
+                avatar.setAttribute("scale","2 2 2");
+                octopus.setAttribute("gltf-model","octopus.glb");
+                crab.setAttribute("gltf-model","a");
+
+                shark.setAttribute("gltf-model","tyoutin.glb");
+                shark.setAttribute("scale","3 3 3");
+            }
+            
+        }
+        setInterval(night,1000);
+
+        function sun(){
+            if(isNear(avatar,sekizou,4)){
+                sky.setAttribute("color","skyblue");
+                avatar.setAttribute("gltf-model","nimo.glb");
+                avatar.setAttribute("scale","0.2 0.2 0.2");
+
+                shark.setAttribute("gltf-model","shark.glb");
+                shark.setAttribute("scale","0.1 0.1 0.1");
+                crab.setAttribute("gltf-model","crab.glb");
+                octopus.setAttribute("gltf-model","a");
+            }
+            
+        }
+
+        setInterval(sun,1000);
+
+        
+
+        
+
+        
+
+    </script>
+</body>
+
+</html>
